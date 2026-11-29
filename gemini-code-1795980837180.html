@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>福園烏龜尋寶記 V5.0｜淡江校園原生龜、高階水域生態推演與逐題測驗</title>
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxprzi0sIDUprxcDc26SN0nrfv1EKv1UdPnaI6jKEOfi1Ay9a1NFAoPmi5UUPjpl1pp2Q/exec";
+  </script>
+  <style>
+    :root {
+      --bg-cream: #FAF7F0;
+      --card-bg: #FFFFFF;
+      --native-green: #2E7D5B;
+      --native-light: #E8F5EE;
+      --native-border: #B7DFC9;
+      --invasive-orange: #D95338;
+      --invasive-light: #FDECE8;
+      --invasive-border: #F5C2B7;
+      --water-blue: #1E5F74;
+      --water-light: #EBF4F7;
+      --water-border: #B6D3DE;
+      --warm-yellow: #FFF6DC;
+      --yellow-border: #F2D785;
+      --text-dark: #26302C;
+      --text-muted: #55635D;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-soft: 0 8px 24px rgba(38, 48, 44, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#E5DEC9 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text-dark);
+      line-height: 1.65;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, #2E7D5B 0%, #3A8E6B 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .header-card h1 {
+      font-size: 1.55rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .header-sub {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-bottom: 16px;
+    }
+
+    .stats-bar {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stats-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #FFE484;
+    }
+
+    .points-pill {
+      background: #FFE484;
+      color: #4A3800;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      border: 2px solid #EFECE2;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .step-num {
+      background: var(--native-green);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .v2-badge {
+      background: #E8F5EE;
+      color: #2E7D5B;
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    /* 1. 基本資料 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 460px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #DCD7C8;
+      background: #FAF9F5;
+      font-size: 0.94rem;
+      color: var(--text-dark);
+    }
+
+    /* 物種切換與照片 */
+    .species-tabs {
+      display: flex;
+      background: #F1EFE7;
+      padding: 4px;
+      border-radius: 99px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active-native {
+      background: var(--native-green);
+      color: #fff;
+    }
+
+    .tab-btn.active-invasive {
+      background: var(--invasive-orange);
+      color: #fff;
+    }
+
+    .species-meta {
+      margin-bottom: 10px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .tag-native {
+      background: var(--native-light);
+      color: var(--native-green);
+      border: 1px solid var(--native-border);
+    }
+
+    .tag-invasive {
+      background: var(--invasive-light);
+      color: var(--invasive-orange);
+      border: 1px solid var(--invasive-border);
+    }
+
+    .species-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .species-name span {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .photo-stage {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .stage-native {
+      background: #F3FAF6;
+      border: 2px solid var(--native-border);
+    }
+
+    .stage-invasive {
+      background: #FFF6F4;
+      border: 2px solid var(--invasive-border);
+    }
+
+    .hotspot-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hotspot-btn {
+      background: #fff;
+      border: 2px solid var(--native-green);
+      color: var(--text-dark);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hotspot-btn.invasive-spot {
+      border-color: var(--invasive-orange);
+    }
+
+    .hotspot-btn.selected {
+      background: #26302C;
+      color: #fff;
+      border-color: #26302C;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F59E0B;
+      display: inline-block;
+    }
+
+    .real-photo-box {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #E9E5D8;
+    }
+
+    .real-photo-box img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      padding: 20px;
+      text-align: center;
+      background: #F8F6EE;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .photo-caption {
+      background: #fff;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid #EAE6DA;
+    }
+
+    .hotspot-tip {
+      background: var(--warm-yellow);
+      border: 1.5px solid var(--yellow-border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      color: #523E00;
+    }
+
+    /* 深度生態習性分頁 */
+    .habit-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .habit-pill-btn {
+      border: 1.5px solid #DCD7C8;
+      background: #FAF9F5;
+      color: var(--text-dark);
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .habit-pill-btn.active {
+      background: var(--native-green);
+      color: #fff;
+      border-color: var(--native-green);
+    }
+
+    .habit-pill-btn.invasive-pill.active {
+      background: var(--invasive-orange);
+      color: #fff;
+      border-color: var(--invasive-orange);
+    }
+
+    .habit-detail-card {
+      background: #FAF9F5;
+      border: 1.5px solid #E6E2D6;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .habit-detail-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .habit-bullets {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .habit-bullets strong {
+      color: var(--text-dark);
+    }
+
+    /* 3. 高難度水域與植物生態平衡模擬器 */
+    .water-card {
+      background: linear-gradient(180deg, #F3F9FB 0%, #FFFFFF 100%);
+      border-color: var(--water-border);
+    }
+
+    .goal-banner {
+      background: #EBF4F7;
+      border-left: 4px solid var(--water-blue);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: #164454;
+      margin-bottom: 14px;
+    }
+
+    .metrics-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .metrics-3col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: #fff;
+      border: 1.5px solid #CFE3EA;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--water-blue);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E4EEF2;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s, background-color 0.3s;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .decision-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .decision-btn {
+      background: #fff;
+      border: 1.5px solid #C6DCE4;
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .decision-btn:hover {
+      border-color: var(--water-blue);
+      background: #F7FBFD;
+    }
+
+    .decision-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+
+    .decision-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sim-analysis-box {
+      background: #FAF9F5;
+      border: 1.5px solid #E2DDD0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-dark);
+    }
+
+    .sim-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-status {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #FFF3D1;
+      color: #6E4E00;
+    }
+
+    .badge-status.balanced {
+      background: var(--native-light);
+      color: var(--native-green);
+    }
+
+    .small-btn {
+      border: 1px solid #CCC7B8;
+      background: #fff;
+      color: var(--text-dark);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 4. 現場觀察計數 */
+    .loc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 16px 0;
+    }
+
+    .loc-btn {
+      padding: 12px 6px;
+      border-radius: 14px;
+      border: 2px solid #E5E1D5;
+      background: #FAF9F5;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .loc-btn.active {
+      border-color: var(--native-green);
+      background: var(--native-light);
+      color: var(--native-green);
+    }
+
+    .counter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #FAF9F5;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cnt-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: #E8E4D8;
+      color: var(--text-dark);
+    }
+
+    .cnt-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* 5. 逐題推進式 10 題選擇題 */
+    .quiz-intro-box {
+      background: #FAF9F5;
+      border: 1.5px dashed #CFC9B8;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .start-quiz-btn {
+      background: var(--water-blue);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F5F3EB;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .quiz-single-card {
+      background: #FAF9F5;
+      border: 1.5px solid #E6E2D6;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid #DCD7C8;
+      background: #fff;
+      font-size: 0.89rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    .opt-btn.correct {
+      background: var(--native-light);
+      border-color: var(--native-green);
+      color: #1D5B40;
+      font-weight: 800;
+    }
+
+    .opt-btn.wrong {
+      background: var(--invasive-light);
+      border-color: var(--invasive-orange);
+      color: #A3331D;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .next-q-btn {
+      margin-top: 12px;
+      background: var(--native-green);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: var(--native-green);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 6px 16px rgba(46, 125, 91, 0.25);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      text-align: center;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 8px 0 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-badge">🌿 淡江大學福園生態池｜進階水域生態與公民科學圖鑑</div>
+      <h1>福園烏龜尋寶記</h1>
+      <p class="header-sub">原生斑龜與外來巴西龜習性解析、多變因池塘生態推演與逐題測驗</p>
+      <div class="stats-bar">
+        <div>
+          <div style="font-size: 0.8rem; opacity: 0.9;">全校累計觀察回報</div>
+          <div class="stats-num" id="totalTurtles">342 隻次</div>
+        </div>
+        <div class="points-pill" id="pointsDisplay">⭐ 探索點數：0 PTS</div>
+      </div>
+    </header>
+
+    <!-- 1. 觀察日誌基本資料 -->
+    <section class="card">
+      <div class="section-header">
+        <div class="step-title">
+          <span class="step-num">1</span>
+          <span>觀察日誌基本資料</span>
+        </div>
+        <span class="v2-badge">出發前填寫</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="observerName">觀察者暱稱 / 學號（未填寫自動帶入匿名觀察者）</label>
+          <input type="text" id="observerName" class="form-control" placeholder="例如：淡江小龜迷 或 411136541" />
+        </div>
+        <div class="form-group">
+          <label for="obsDate">觀察日期</label>
+          <input type="date" id="obsDate" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="obsTime">觀察時間</label>
+          <input type="time" id="obsTime" class="form-control" />
+        </div>
+        <div class="form-group full">
+          <label for="obsWeather">福園當前天氣狀況</label>
+          <select id="obsWeather" class="form-control">
+            <option value="晴天（陽光充足，烏龜最愛上岸曬背）">☀️ 晴天（陽光充足，烏龜最愛上岸曬背）</option>
+            <option value="多雲（偶有陽光，部分烏龜在石台休憩）">⛅ 多雲（偶有陽光，部分烏龜在石台休憩）</option>
+            <option value="陰天（氣溫較涼，烏龜多半待在水中）">☁️ 陰天（氣溫較涼，烏龜多半待在水中）</option>
+            <option value="雨天（水面波動大，較不易看到曬背行為）">🌧️ 雨天（水面波動大，較不易看到曬背行為）</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 真實照片辨識與深度生態習性 -->
+    <section class="card">
+      <div class="section-header">
+        <div class="step-title">
+          <span class="step-num">2</span>
+          <span>實境辨識與烏龜深度習性</span>
+        </div>
+        <div class="species-tabs">
+          <button type="button" class="tab-btn active-native" id="tabNative" onclick="switchSpecies('native')">臺灣斑龜</button>
+          <button type="button" class="tab-btn" id="tabInvasive" onclick="switchSpecies('invasive')">巴西龜</button>
+        </div>
+      </div>
+
+      <div id="panelNative">
+        <div class="species-meta">
+          <span class="status-tag tag-native">🛡️ 臺灣原生種（IUCN 瀕危物種）</span>
+        </div>
+        <h2 class="species-name">臺灣斑龜 <span>(Mauremys sinensis)</span></h2>
+
+        <div class="photo-stage stage-native">
+          <div class="hotspot-row">
+            <button type="button" class="hotspot-btn" onclick="showTip('native', 'shell', this)">
+              <span class="pulse-dot"></span>平滑三脊稜
+            </button>
+            <button type="button" class="hotspot-btn" onclick="showTip('native', 'stripe', this)">
+              <span class="pulse-dot"></span>頸部細綠黃條紋
+            </button>
+            <button type="button" class="hotspot-btn" onclick="showTip('native', 'tail', this)">
+              <span class="pulse-dot"></span>細長尾巴
+            </button>
+          </div>
+
+          <div class="real-photo-box">
+            <img
+              id="imgNative"
+              src="./native-turtle.jpg"
+              alt="臺灣斑龜真實照片"
+              onerror="handleImgError('imgNative', 'fallbackNative', 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Ocadia_sinensis_1.jpg/800px-Ocadia_sinensis_1.jpg')"
+            />
+            <div id="fallbackNative" class="photo-fallback" style="display:none;">
+              📷 請將臺灣斑龜真實照片命名為 <code>native-turtle.jpg</code> 放在與 <code>index.html</code> 同資料夾。
+            </div>
+            <div class="photo-caption">真實物種影像：臺灣斑龜（本機放 native-turtle.jpg 可離線穩定顯示）</div>
+          </div>
+        </div>
+
+        <div class="hotspot-tip" id="tipNative">
+          💡 <strong>辨識重點：</strong>點擊上方特徵按鈕，查看臺灣斑龜外觀細節。
+        </div>
+
+        <div class="knowledge-section-title">
+          <h3>📚 臺灣斑龜深度習性（點選標籤切換）</h3>
+          <span class="v2-badge">清爽分頁版</span>
+        </div>
+
+        <div class="habit-tabs" id="nativeHabitTabs">
+          <button type="button" class="habit-pill-btn active" onclick="selectHabit('native', 'basking', this)">☀️ 曬背生理</button>
+          <button type="button" class="habit-pill-btn" onclick="selectHabit('native', 'breath', this)">🫁 水中呼吸</button>
+          <button type="button" class="habit-pill-btn" onclick="selectHabit('native', 'season', this)">❄️ 季節與冬眠</button>
+          <button type="button" class="habit-pill-btn" onclick="selectHabit('native', 'diet', this)">🥬 成長食性</button>
+          <button type="button" class="habit-pill-btn" onclick="selectHabit('native', 'threat', this)">🛡️ 保育與雜交</button>
+        </div>
+
+        <div class="habit-detail-card" id="nativeHabitBox"></div>
+      </div>
+
+      <div id="panelInvasive" style="display: none;">
+        <div class="species-meta">
+          <span class="status-tag tag-invasive">⚠️ 強勢外來入侵種</span>
+        </div>
+        <h2 class="species-name">巴西龜／紅耳龜 <span>(Trachemys scripta elegans)</span></h2>
+
+        <div class="photo-stage stage-invasive">
+          <div class="hotspot-row">
+            <button type="button" class="hotspot-btn invasive-spot" onclick="showTip('invasive', 'ear', this)">
+              <span class="pulse-dot"></span>耳後鮮紅斑塊
+            </button>
+            <button type="button" class="hotspot-btn invasive-spot" onclick="showTip('invasive', 'shell', this)">
+              <span class="pulse-dot"></span>較高聳圓潤背甲
+            </button>
+            <button type="button" class="hotspot-btn invasive-spot" onclick="showTip('invasive', 'pattern', this)">
+              <span class="pulse-dot"></span>黃綠相間斑紋
+            </button>
+          </div>
+
+          <div class="real-photo-box">
+            <img
+              id="imgInvasive"
+              src="./invasive-turtle.jpg"
+              alt="巴西龜紅耳龜真實照片"
+              onerror="handleImgError('imgInvasive', 'fallbackInvasive', 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/RedEaredSlider05.jpg/800px-RedEaredSlider05.jpg')"
+            />
+            <div id="fallbackInvasive" class="photo-fallback" style="display:none;">
+              📷 請將巴西龜／紅耳龜真實照片命名為 <code>invasive-turtle.jpg</code> 放在與 <code>index.html</code> 同資料夾。
+            </div>
+            <div class="photo-caption">真實物種影像：巴西龜／紅耳龜（本機放 invasive-turtle.jpg 可離線穩定顯示）</div>
+          </div>
+        </div>
+
+        <div class="hotspot-tip" id="tipInvasive">
+          ⚠️ <strong>辨識重點：</strong>點擊上方特徵按鈕，查看紅耳龜外觀細節。
+        </div>
+
+        <div class="knowledge-section-title">
+          <h3>⚠️ 巴西龜習性與衝擊（點選標籤切換）</h3>
+          <span class="v2-badge" style="background:#FDECE8; color:#D95338;">清爽分頁版</span>
+        </div>
+
+        <div class="habit-tabs" id="invasiveHabitTabs">
+          <button type="button" class="habit-pill-btn invasive-pill active" onclick="selectHabit('invasive', 'origin', this)">🌎 來歷與棄養</button>
+          <button type="button" class="habit-pill-btn invasive-pill" onclick="selectHabit('invasive', 'aggression', this)">⚔️ 排擠行為</button>
+          <button type="button" class="habit-pill-btn invasive-pill" onclick="selectHabit('invasive', 'food', this)">🍽️ 食性與繁殖</button>
+          <button type="button" class="habit-pill-btn invasive-pill" onclick="selectHabit('invasive', 'rule', this)">🚫 守護守則</button>
+        </div>
+
+        <div class="habit-detail-card" id="invasiveHabitBox"></div>
+      </div>
+    </section>
+
+    <!-- 3. 高難度水域與植物微棲地平衡推演 -->
+    <section class="card water-card">
+      <div class="section-header">
+        <div class="step-title">
+          <span class="step-num" style="background: var(--water-blue);">3</span>
+          <span>福園水域生態系平衡推演（進階版）</span>
+        </div>
+        <span class="v2-badge" style="background: var(--water-light); color: var(--water-blue);">多變因權衡</span>
+      </div>
+
+      <div class="goal-banner">
+        <strong>🎯 生態平衡挑戰目標：</strong>在封閉型校園池塘中，透過管理水生植物與外來干擾，達成 <strong>溶氧量 ≥ 72%</strong>、<strong>優養化負荷 ≤ 35%</strong> 且 <strong>原生斑龜適存度 ≥ 80%</strong>。
+      </div>
+
+      <div class="metrics-3col">
+        <div class="metric-card">
+          <div class="metric-label">水中溶氧量（DO）</div>
+          <div class="metric-num" id="mDoText">64%</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="mDoBar" style="width: 64%; background: #2E7D5B;"></div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">優養化負荷指數</div>
+          <div class="metric-num" id="mEutroText">48%</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="mEutroBar" style="width: 48%; background: #D95338;"></div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">原生斑龜適存度</div>
+          <div class="metric-num" id="mHabitatText">62%</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="mHabitatBar" style="width: 62%; background: #1E5F74;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="decision-grid">
+        <button type="button" class="decision-btn" onclick="applyEcoDecision('submerged')">
+          <div class="decision-title">🌿 復育沉水植物帶（水蘊草／金魚藻）</div>
+          <div class="decision-sub">光合作用增氧、吸收營養鹽，但需留意過密時夜間耗氧</div>
+        </button>
+
+        <button type="button" class="decision-btn" onclick="applyEcoDecision('lily')">
+          <div class="decision-title">🌸 配置睡蓮浮葉遮蔭（約 30–40% 水面）</div>
+          <div class="decision-sub">降低夏季水溫與幼龜躲藏，但過度覆蓋會減少光照</div>
+        </button>
+
+        <button type="button" class="decision-btn" onclick="applyEcoDecision('invasiveRelease')">
+          <div class="decision-title">🐢 放生外來寵物龜或丟棄麵包</div>
+          <div class="decision-sub">增加營養鹽與排泄負荷，並直接排擠原生斑龜曬台</div>
+        </button>
+
+        <button type="button" class="decision-btn" onclick="applyEcoDecision('clearAll')">
+          <div class="decision-title">🚜 全面清除池中所有水生植物</div>
+          <div class="decision-sub">減少落葉與植物量，但失去生物淨化與遮蔽微棲地</div>
+        </button>
+      </div>
+
+      <div class="sim-analysis-box">
+        <div id="ecoAnalysisText">目前池塘處於「中等干擾」起始狀態：沉水與浮葉植物不足，溶氧與原生龜適存度仍有提升空間。</div>
+        <div class="sim-top-bar">
+          <span class="badge-status" id="ecoGoalBadge">狀態：尚未達標（繼續推演）</span>
+          <button type="button" class="small-btn" onclick="resetEcoSim()">↺ 重設模擬狀態</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 現場觀察計數 -->
+    <section class="card">
+      <div class="section-header">
+        <div class="step-title">
+          <span class="step-num">4</span>
+          <span>福園現場觀察計數打卡</span>
+        </div>
+      </div>
+
+      <div style="font-weight: 700; font-size: 0.92rem;">1. 選擇你在福園的觀察微棲地：</div>
+      <div class="loc-grid">
+        <button type="button" class="loc-btn active" onclick="selectLoc(this, '假山石台')">🪨 假山石台</button>
+        <button type="button" class="loc-btn" onclick="selectLoc(this, '觀魚石階')">🪜 觀魚石階</button>
+        <button type="button" class="loc-btn" onclick="selectLoc(this, '池畔水草區')">🌿 池畔水草區</button>
+      </div>
+
+      <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 8px;">2. 看到幾隻烏龜在活動或曬太陽？</div>
+      <div class="counter-row">
+        <span>🐢 <strong>臺灣斑龜</strong>（原生種）</span>
+        <div class="counter-controls">
+          <button type="button" class="cnt-btn" onclick="updateCnt('native', -1)">−</button>
+          <span class="cnt-val" id="cntNative">0</span>
+          <button type="button" class="cnt-btn" onclick="updateCnt('native', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="counter-row">
+        <span>🐢 <strong>巴西龜／紅耳龜</strong>（外來種）</span>
+        <div class="counter-controls">
+          <button type="button" class="cnt-btn" onclick="updateCnt('invasive', -1)">−</button>
+          <span class="cnt-val" id="cntInvasive">0</span>
+          <button type="button" class="cnt-btn" onclick="updateCnt('invasive', 1)">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 逐題推進式 10 題選擇題 -->
+    <section class="card">
+      <div class="section-header">
+        <div class="step-title">
+          <span class="step-num">5</span>
+          <span>福園生態知識測驗（逐題作答・共 10 題）</span>
+        </div>
+        <span class="v2-badge">每題 10 分</span>
+      </div>
+
+      <div id="quizIntroArea" class="quiz-intro-box">
+        <div style="font-weight: 800; font-size: 1rem; margin-bottom: 6px;">準備好挑戰 10 題進階生態測驗了嗎？</div>
+        <p style="font-size: 0.86rem; color: var(--text-muted);">
+          題目涵蓋原生龜與外來龜辨識、生理與行為習性、跨種雜交保育及水域微棲地平衡。每次作答一題後才會顯示下一題。
+        </p>
+        <button type="button" class="start-quiz-btn" onclick="startQuiz()">▶ 開始選擇題測驗</button>
+      </div>
+
+      <div id="quizActiveArea" style="display: none;">
+        <div class="quiz-progress">
+          <span id="quizProgressText">第 1 / 10 題</span>
+          <span id="quizScoreText" style="color: var(--native-green);">目前得分：0 分</span>
+        </div>
+
+        <div class="quiz-single-card" id="singleQuestionBox"></div>
+        <button type="button" class="next-q-btn" id="nextQBtn" onclick="goNextQuestion()">下一題 ➔</button>
+      </div>
+
+      <button type="button" class="submit-btn" id="submitBtn" onclick="submitAllData()">
+        🚀 送出觀察日誌與測驗成績至雲端試算表
+      </button>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+
+    <footer class="footer-note">
+      淡江大學教科系 115-1 互動教材設計與實習｜組員：江奕葳、陳品伃、林立璿、詹立丞<br/>
+      ※ 生態資料參考臺灣兩棲爬蟲動物與濕地生態教育資料。
+    </footer>
+  </div>
+
+  <script>
+    let points = 0;
+    let totalCount = 342;
+    let selectedLocation = "假山石台";
+    let counts = { native: 0, invasive: 0 };
+
+    // 高難度水域推演狀態
+    let ecoState = { doLevel: 64, eutro: 48, habitat: 62 };
+    let ecoGoalRewarded = false;
+
+    // 逐題測驗狀態
+    let currentQIndex = 0;
+    let answeredQuestions = {};
+    let quizScore = 0;
+
+    const tips = {
+      native: {
+        shell: "🛡️ <strong>平滑三脊稜：</strong>臺灣斑龜背甲較扁平修長，中央與兩側有三條縱向稜脊，成龜會漸趨平滑。",
+        stripe: "✨ <strong>頸部細綠黃條紋：</strong>頭部與頸部布滿細密黃綠色平行條紋，耳後沒有紅斑。",
+        tail: "📏 <strong>細長尾巴：</strong>斑龜（特別是幼龜與雄龜）擁有相對細長的尾巴，又稱「長尾龜」。"
+      },
+      invasive: {
+        ear: "🚨 <strong>耳後鮮紅斑塊：</strong>眼睛後方有明顯紅色長條斑塊，是紅耳龜最經典特徵。",
+        shell: "🥥 <strong>較高聳圓潤背甲：</strong>相較於斑龜，背甲弧度更高聳、整體輪廓較圓潤。",
+        pattern: "🎨 <strong>黃綠相間斑紋：</strong>四肢與頸部具黃綠交錯斑紋，背甲盾片常有黃綠花紋。"
+      }
+    };
+
+    const habitDetails = {
+      native: {
+        basking: {
+          title: "☀️ 曬太陽（Basking）的三大生理功能",
+          items: [
+            "<strong>調節體溫與消化：</strong>變溫動物需靠陽光提升體溫，啟動消化酵素與新陳代謝。",
+            "<strong>合成維生素 D3：</strong>吸收紫外線 UVB 幫助合成維生素 D3，促進鈣質吸收與骨骼強健。",
+            "<strong>抑菌與防寄生蟲：</strong>曬乾背甲有助抑制水黴菌滋生，並減少水蛭附著。"
+          ]
+        },
+        breath: {
+          title: "🫁 水中呼吸與潛水閉氣",
+          items: [
+            "<strong>用肺呼吸：</strong>斑龜不是用鰓呼吸，在水中需定期將鼻孔伸出水面換氣。",
+            "<strong>低耗氧閉氣：</strong>遇到干擾潛水時，可降低心率與代謝，在水中閉氣數十分鐘。"
+          ]
+        },
+        season: {
+          title: "❄️ 季節活動節律與半冬眠",
+          items: [
+            "<strong>日夜與季節差異：</strong>春夏秋最活躍，晴天上午與午後常上岸曬背。",
+            "<strong>低溫半冬眠：</strong>冬季氣溫或水溫偏低（約 15°C 以下）時，活動力與食慾下降，躲入池底泥沙或石縫休憩。"
+          ]
+        },
+        diet: {
+          title: "🥬 隨成長變化的雜食食性",
+          items: [
+            "<strong>幼龜期偏肉食：</strong>攝食水生昆蟲、小魚蝦與水生無脊椎動物，支持快速成長。",
+            "<strong>成龜期偏素食：</strong>轉向啃食水草、浮葉、落葉與藻類，屬於雜食性動物。"
+          ]
+        },
+        threat: {
+          title: "🛡️ 保育現況與跨種雜交危機",
+          items: [
+            "<strong>IUCN 瀕危物種：</strong>受棲地改變、外來種排擠與人為干擾影響，野外族群面臨壓力。",
+            "<strong>基因混種風險：</strong>若外來龜被棄養進入野外，可能與本土斑龜雜交，影響原生基因純度。"
+          ]
+        }
+      },
+      invasive: {
+        origin: {
+          title: "🌎 原產地與棄養擴散原因",
+          items: [
+            "<strong>原產北美：</strong>原產於北美洲密西西比河流域，因幼龜體型小、外觀討喜而被引進當寵物。",
+            "<strong>棄養問題：</strong>長大後體型變大、排泄量增加，部分飼主任意棄養至校園或公園池塘。"
+          ]
+        },
+        aggression: {
+          title: "⚔️ 搶佔曬台與排他行為",
+          items: [
+            "<strong>行為強勢：</strong>在池畔石台上常推擠或攀爬到其他烏龜身上搶佔日照位置。",
+            "<strong>排擠原生種：</strong>溫馴的臺灣斑龜被迫退至較不利的位置，影響曬背與休息。"
+          ]
+        },
+        food: {
+          title: "🍽️ 貪食習性與高繁殖力",
+          items: [
+            "<strong>雜食且搶食快：</strong>對食物適應力極強，會競爭水生動植物資源。",
+            "<strong>繁殖力強：</strong>環境適應與耐受度高，在適宜水域具備良好的族群擴張能力。"
+          ]
+        },
+        rule: {
+          title: "🚫 福園公民守護守則",
+          items: [
+            "<strong>不棄養、不放生：</strong>避免外來物種與潛在病原進入校園生態池。",
+            "<strong>不餵食麵包與餅乾：</strong>避免殘餌污染水質，保持池水清澈與自然平衡。"
+          ]
+        }
+      }
+    };
+
+    const quizData = [
+      {
+        q: "1. 淡江福園生態池中最常見的「臺灣斑龜」屬於哪一種物種？",
+        options: ["A. 臺灣原生淡水龜", "B. 美國引進的外來入侵種", "C. 海洋洄游性海龜", "D. 人工培育的觀賞變種"],
+        answer: 0,
+        explain: "臺灣斑龜是臺灣原生淡水龜，具本土保育價值。"
+      },
+      {
+        q: "2. 野外辨識「巴西龜（紅耳龜）」與「臺灣斑龜」時，最直觀的外部特徵差異是什麼？",
+        options: ["A. 巴西龜沒有尾巴", "B. 巴西龜眼睛後方有明顯的鮮紅色長條斑塊", "C. 臺灣斑龜背甲是亮紅色的", "D. 巴西龜只會待在樹上"],
+        answer: 1,
+        explain: "紅耳龜眼後有明顯紅色斑塊；斑龜則無紅斑，頸部具細綠黃條紋。"
+      },
+      {
+        q: "3. 烏龜爬上池畔石台「曬太陽（Basking）」時，下列哪一項不是其主要生理作用？",
+        options: ["A. 提升體溫以啟動消化酵素與代謝", "B. 利用紫外線 UVB 合成維生素 D3", "C. 乾燥背甲以抑制水黴菌與寄生蟲", "D. 進行光合作用自己製造養分"],
+        answer: 3,
+        explain: "烏龜屬於變溫動物，無法行光合作用，曬背主要用於調溫、合成 D3 與抑菌。"
+      },
+      {
+        q: "4. 關於烏龜的呼吸機制，下列敘述何者正確？",
+        options: ["A. 和魚類一樣用鰓在水中呼吸", "B. 用肺呼吸，潛水時需定期浮出水面或伸出鼻孔換氣", "C. 完全靠皮膚吸收水中氧氣", "D. 只有夜間才需要呼吸"],
+        answer: 1,
+        explain: "烏龜以肺呼吸為主，水中潛水時會降低代謝並定期浮出水面換氣。"
+      },
+      {
+        q: "5. 臺灣斑龜的食性隨成長階段改變，下列哪項敘述最符合生態觀察？",
+        options: ["A. 幼龜偏肉食（小魚蝦、昆蟲），成龜轉為偏素食（水草、落葉）", "B. 一輩子只吃石頭上的青苔", "C. 幼龜吃素，成龜只吃大型魚類", "D. 專門以遊客丟的麵包為生"],
+        answer: 0,
+        explain: "幼龜成長期較偏肉食以獲取蛋白質，成龜則轉向偏草食的雜食性。"
+      },
+      {
+        q: "6. 當冬季水溫下降（約 15°C 以下）時，福園裡的烏龜通常會出現什麼反應？",
+        options: ["A. 更加頻繁上岸曬太陽", "B. 代謝與活動力降低，躲入池底泥沙或石縫半冬眠", "C. 集體遷徙飛往南方", "D. 脫掉龜殼過冬"],
+        answer: 1,
+        explain: "低溫使變溫動物代謝減緩，烏龜會減少活動並躲入隱蔽處。"
+      },
+      {
+        q: "7. 下列哪一項是「臺灣斑龜」面臨的保育威脅之一？",
+        options: ["A. 臺灣斑龜繁殖速度過快導致數量過剩", "B. 可能與被棄養的外來龜跨種雜交，影響原生基因純度", "C. 斑龜無法在淡水中游泳", "D. 斑龜不喜歡曬太陽"],
+        answer: 1,
+        explain: "棲地干擾、外來種排擠與跨種雜交都會威脅原生斑龜族群。"
+      },
+      {
+        q: "8. 在生態池中，像「睡蓮」這類浮葉植物對水體與生物有何功能？",
+        options: ["A. 遮擋部分日照降低夏季表層水溫，並提供幼龜與小魚躲藏", "B. 讓池水完全結冰", "C. 釋放毒素消滅所有水生動物", "D. 讓烏龜無法浮出水面換氣"],
+        answer: 0,
+        explain: "浮葉植物可調節表層水溫並為幼龜與小魚提供遮蔽空間。"
+      },
+      {
+        q: "9. 沉水植物在封閉型生態池中扮演什麼關鍵生態角色？",
+        options: ["A. 光合作用釋放溶氧並吸收多餘營養鹽，抑制藻類失衡", "B. 消耗水中所有氧氣", "C. 把石頭變成泥沙", "D. 吸引外來種巴西龜產卵"],
+        answer: 0,
+        explain: "沉水植物能釋放溶氧並吸收多餘營養鹽，有助維持水質平衡。"
+      },
+      {
+        q: "10. 為了維護淡江福園生態系，觀察者最應該遵守下列哪項作法？",
+        options: ["A. 將不想飼養的寵物龜放生至福園", "B. 丟麵包與餅乾餵食烏龜和魚群", "C. 落實「不棄養、不餵食」，保持距離安靜觀察", "D. 抓起石台上的烏龜拍照再放回去"],
+        answer: 2,
+        explain: "不棄養、不餵食並保持距離觀察，才能避免干擾與水質惡化。"
+      }
+    ];
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function applyEcoDecision(type) {
+      let msg = "";
+      if (type === "submerged") {
+        ecoState.doLevel = clamp(ecoState.doLevel + 11, 10, 100);
+        ecoState.eutro = clamp(ecoState.eutro - 10, 5, 100);
+        ecoState.habitat = clamp(ecoState.habitat + 8, 10, 100);
+        msg = "🌿 復育沉水植物帶：沉水植物行光合作用提升溶氧、吸收營養鹽，並改善水體環境。";
+      } else if (type === "lily") {
+        ecoState.doLevel = clamp(ecoState.doLevel + 4, 10, 100);
+        ecoState.eutro = clamp(ecoState.eutro - 5, 5, 100);
+        ecoState.habitat = clamp(ecoState.habitat + 12, 10, 100);
+        msg = "🌸 配置睡蓮浮葉遮蔭：適度遮蔭可降低夏季水溫並提供幼龜遮蔽，提升原生龜適存度。";
+      } else if (type === "invasiveRelease") {
+        ecoState.doLevel = clamp(ecoState.doLevel - 14, 10, 100);
+        ecoState.eutro = clamp(ecoState.eutro + 18, 5, 100);
+        ecoState.habitat = clamp(ecoState.habitat - 16, 10, 100);
+        msg = "⚠️ 放生外來龜／丟棄麵包：增加有機廢物與競爭壓力，導致溶氧下降、優養化升高且排擠原生斑龜。";
+      } else if (type === "clearAll") {
+        ecoState.doLevel = clamp(ecoState.doLevel - 12, 10, 100);
+        ecoState.eutro = clamp(ecoState.eutro + 9, 5, 100);
+        ecoState.habitat = clamp(ecoState.habitat - 12, 10, 100);
+        msg = "🚜 全面清除水生植物：雖然少了植物殘體，但失去溶氧淨化與遮蔽微棲地，整體生態平衡受損。";
+      }
+      renderEcoSim(msg);
+    }
+
+    function resetEcoSim() {
+      ecoState = { doLevel: 64, eutro: 48, habitat: 62 };
+      renderEcoSim("↺ 已重設至初始生態狀態（DO 64%、優養化負荷 48%、原生龜適存度 62%）。");
+    }
+
+    function renderEcoSim(logMsg) {
+      document.getElementById("mDoText").textContent = `${ecoState.doLevel}%`;
+      document.getElementById("mEutroText").textContent = `${ecoState.eutro}%`;
+      document.getElementById("mHabitatText").textContent = `${ecoState.habitat}%`;
+
+      document.getElementById("mDoBar").style.width = `${ecoState.doLevel}%`;
+      document.getElementById("mEutroBar").style.width = `${ecoState.eutro}%`;
+      document.getElementById("mHabitatBar").style.width = `${ecoState.habitat}%`;
+
+      document.getElementById("mDoBar").style.backgroundColor = ecoState.doLevel >= 72 ? "#2E7D5B" : "#D95338";
+      document.getElementById("mEutroBar").style.backgroundColor = ecoState.eutro <= 35 ? "#2E7D5B" : "#D95338";
+      document.getElementById("mHabitatBar").style.backgroundColor = ecoState.habitat >= 80 ? "#1E5F74" : "#C97A16";
+
+      document.getElementById("ecoAnalysisText").textContent = logMsg;
+
+      const achieved = ecoState.doLevel >= 72 && ecoState.eutro <= 35 && ecoState.habitat >= 80;
+      const badge = document.getElementById("ecoGoalBadge");
+      if (achieved) {
+        badge.textContent = "✅ 達成生態平衡目標！";
+        badge.className = "badge-status balanced";
+        if (!ecoGoalRewarded) {
+          ecoGoalRewarded = true;
+          addPoints(10);
+        }
+      } else {
+        badge.textContent = "狀態：尚未達標（繼續推演）";
+        badge.className = "badge-status";
+      }
+    }
+
+    function startQuiz() {
+      document.getElementById("quizIntroArea").style.display = "none";
+      document.getElementById("quizActiveArea").style.display = "block";
+      currentQIndex = 0;
+      renderSingleQuestion();
+    }
+
+    function renderSingleQuestion() {
+      const item = quizData[currentQIndex];
+      const alreadyAnswered = answeredQuestions.hasOwnProperty(currentQIndex);
+      const userChoice = answeredQuestions[currentQIndex];
+
+      document.getElementById("quizProgressText").textContent = `第 ${currentQIndex + 1} / 10 題`;
+      document.getElementById("quizScoreText").textContent = `目前得分：${quizScore} 分`;
+
+      let feedbackHtml = "";
+      if (alreadyAnswered) {
+        const isRight = userChoice === item.answer;
+        feedbackHtml = `
+          <div class="quiz-feedback" style="display:block; background:${isRight ? "#E8F5EE" : "#FDECE8"}; color:${isRight ? "#1D5B40" : "#A3331D"};">
+            ${isRight ? "✅ 答對了！" : "❌ 答錯囉！"} ${item.explain}
+          </div>
+        `;
+      }
+
+      document.getElementById("singleQuestionBox").innerHTML = `
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, oIdx) => {
+            let cls = "opt-btn";
+            if (alreadyAnswered) {
+              if (oIdx === item.answer) cls += " correct";
+              else if (oIdx === userChoice) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" ${alreadyAnswered ? "disabled" : ""} onclick="selectQuizOption(${oIdx})">${opt}</button>`;
+          }).join("")}
+        </div>
+        ${feedbackHtml}
+      `;
+
+      const nextBtn = document.getElementById("nextQBtn");
+      if (alreadyAnswered) {
+        nextBtn.style.display = "inline-block";
+        nextBtn.textContent = currentQIndex < quizData.length - 1 ? "下一題 ➔" : "完成全部 10 題 🎉";
+      } else {
+        nextBtn.style.display = "none";
+      }
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (answeredQuestions.hasOwnProperty(currentQIndex)) return;
+      const item = quizData[currentQIndex];
+      answeredQuestions[currentQIndex] = selectedIdx;
+      if (selectedIdx === item.answer) {
+        quizScore += 10;
+        addPoints(5);
+      }
+      renderSingleQuestion();
+    }
+
+    function goNextQuestion() {
+      if (currentQIndex < quizData.length - 1) {
+        currentQIndex++;
+        renderSingleQuestion();
+      } else {
+        document.getElementById("singleQuestionBox").innerHTML = `
+          <div style="text-align:center; padding:12px;">
+            <div style="font-size:1.1rem; font-weight:800; color:var(--native-green); margin-bottom:6px;">
+              🎉 10 題選擇題測驗已完成！
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              本次測驗得分：<strong>${quizScore} / 100 分</strong>。你可點擊下方按鈕送出完整日誌與成績，或點選上方題號重新檢視。
+            </p>
+          </div>
+        `;
+        document.getElementById("nextQBtn").style.display = "none";
+      }
+    }
+
+    function handleImgError(imgId, fallbackId, backupUrl) {
+      const img = document.getElementById(imgId);
+      if (!img.dataset.triedBackup && backupUrl) {
+        img.dataset.triedBackup = "true";
+        img.src = backupUrl;
+        return;
+      }
+      img.style.display = "none";
+      document.getElementById(fallbackId).style.display = "block";
+    }
+
+    function initDateTime() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const hh = String(now.getHours()).padStart(2, "0");
+      const min = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("obsDate").value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById("obsTime").value = `${hh}:${min}`;
+    }
+
+    function selectHabit(species, key, btn) {
+      const groupId = species === "native" ? "nativeHabitTabs" : "invasiveHabitTabs";
+      document.querySelectorAll(`#${groupId} .habit-pill-btn`).forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderHabitBox(species, key);
+    }
+
+    function renderHabitBox(species, key) {
+      const data = habitDetails[species][key];
+      const boxId = species === "native" ? "nativeHabitBox" : "invasiveHabitBox";
+      document.getElementById(boxId).innerHTML = `
+        <div class="habit-detail-title">${data.title}</div>
+        <ul class="habit-bullets">
+          ${data.items.map(li => `<li>${li}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function addPoints(val) {
+      points += val;
+      const el = document.getElementById("pointsDisplay");
+      el.textContent = `⭐ 探索點數：${points} PTS`;
+      el.style.transform = "scale(1.08)";
+      setTimeout(() => (el.style.transform = "scale(1)"), 200);
+    }
+
+    function switchSpecies(type) {
+      const isNative = type === "native";
+      document.getElementById("panelNative").style.display = isNative ? "block" : "none";
+      document.getElementById("panelInvasive").style.display = isNative ? "none" : "block";
+      document.getElementById("tabNative").className = isNative ? "tab-btn active-native" : "tab-btn";
+      document.getElementById("tabInvasive").className = !isNative ? "tab-btn active-invasive" : "tab-btn";
+    }
+
+    function showTip(species, part, btn) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll(".hotspot-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      const tipBox = document.getElementById(species === "native" ? "tipNative" : "tipInvasive");
+      tipBox.innerHTML = tips[species][part];
+    }
+
+    function selectLoc(btn, locName) {
+      document.querySelectorAll(".loc-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedLocation = locName;
+    }
+
+    function updateCnt(type, delta) {
+      counts[type] = Math.max(0, counts[type] + delta);
+      document.getElementById(type === "native" ? "cntNative" : "cntInvasive").textContent = counts[type];
+    }
+
+    async function loadTotalCount() {
+      try {
+        const res = await fetch(`${GAS_URL}?action=getTotal`);
+        const data = await res.json();
+        if (typeof data.total === "number") {
+          totalCount = data.total;
+          document.getElementById("totalTurtles").textContent = `${totalCount} 隻次`;
+        }
+      } catch (err) {
+        console.warn("讀取累計數量失敗，使用預設數值：", err);
+      }
+    }
+
+    async function submitAllData() {
+      const statusEl = document.getElementById("statusMsg");
+      const submitBtn = document.getElementById("submitBtn");
+      const answeredTotal = Object.keys(answeredQuestions).length;
+
+      if (answeredTotal < 10) {
+        const proceed = confirm(`你目前完成了 ${answeredTotal} / 10 題選擇題，確定要先送出紀錄嗎？`);
+        if (!proceed) return;
+      }
+
+      const observerInput = document.getElementById("observerName").value.trim();
+      const obsDate = document.getElementById("obsDate").value;
+      const obsTime = document.getElementById("obsTime").value;
+      const obsWeather = document.getElementById("obsWeather").value;
+      const sum = counts.native + counts.invasive;
+
+      const payload = {
+        timestamp: `${obsDate} ${obsTime}`,
+        observer: observerInput || "匿名觀察者",
+        weather: obsWeather,
+        location: selectedLocation,
+        nativeCount: counts.native,
+        invasiveCount: counts.invasive,
+        totalObserved: sum,
+        quizScore: quizScore,
+        totalPoints: points + 10
+      };
+
+      submitBtn.disabled = true;
+      statusEl.textContent = "資料傳送至 Google 試算表中...";
+
+      try {
+        await fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        totalCount += sum;
+        document.getElementById("totalTurtles").textContent = `${totalCount} 隻次`;
+        addPoints(10);
+        statusEl.textContent = "✅ 已傳送完整日誌與測驗成績！";
+        alert(`🎉 送出完成！\n觀察者：${payload.observer}\n天氣：${payload.weather}\n斑龜 ${counts.native} 隻、巴西龜 ${counts.invasive} 隻\n生態測驗得分：${quizScore} / 100 分`);
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "⚠️ 傳送失敗，請檢查網路連線或 GAS 部署設定。";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    initDateTime();
+    renderHabitBox("native", "basking");
+    renderHabitBox("invasive", "origin");
+    renderEcoSim("目前池塘處於「中等干擾」起始狀態：沉水與浮葉植物不足，溶氧與原生龜適存度仍有提升空間。");
+    loadTotalCount();
+  </script>
+</body>
+</html>
